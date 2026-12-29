@@ -15,6 +15,8 @@ func main() {
 	port := flag.String("port", "443", "Target port")
 	out := flag.String("out", "cbom-report.json", "Output JSON file path")
 	workers := flag.Int("workers", 5, "Concurrent scan workers (with --file)")
+	csvOut := flag.String("csv", "", "Optional path to export summary table as CSV (e.g., report.csv)")
+
 	insecure := flag.Bool("insecure", false, "Skip TLS certificate verification (for self-signed/local targets)")
 
 	failOnHigh := flag.Bool("fail-on-high", false, "Exit with code 1 if any target has HIGH quantum risk")
@@ -61,6 +63,14 @@ func main() {
 	}
 
 	cbom.PrintSummary(bom)
+
+	if *csvOut != "" {
+		if err := cbom.WriteCSV(*csvOut, bom); err != nil {
+			fmt.Fprintf(os.Stderr, "Failed to write CSV %s: %v\n", *csvOut, err)
+			os.Exit(1)
+		}
+		fmt.Printf("CSV summary exported -> %s\n", *csvOut)
+	}
 
 	if *failOnHigh {
 		highCount := countHighRisk(bom)
