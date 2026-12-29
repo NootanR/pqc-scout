@@ -54,14 +54,21 @@ func WriteCSV(path string, bom BOM) error {
 		}
 
 		risk := "UNKNOWN"
+		certInWarn := "OK"
 		for _, p := range c.Properties {
 			if p.Name == "pqc-scout:quantum-risk" {
 				risk = p.Value
-				break
+			}
+			if p.Name == "pqc-scout:cert-in-ciad-2026-0063-warning" && p.Value != "NONE" && p.Value != "" {
+				certInWarn = "WARN"
 			}
 		}
 
-		if err := w.Write([]string{target, kex, keyAlgo, expires, risk}); err != nil {
+		if err := w.Write([]string{target, kex, keyAlgo, expires, risk, certInWarn}); err != nil {
+			return err
+		}
+
+		if err := w.Write([]string{"Target", "Key Exchange", "Cert Key", "Expires", "risk", "CERT-In P256"}); err != nil {
 			return err
 		}
 	}

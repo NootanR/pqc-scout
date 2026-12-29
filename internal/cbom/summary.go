@@ -20,8 +20,8 @@ func PrintSummary(bom BOM) {
 	}
 
 	w := tabwriter.NewWriter(os.Stdout, 0, 0, 3, ' ', 0)
-	fmt.Fprintln(w, "\nTARGET\tKEY EXCHANGE\tCERT KEY\tEXPIRES\tRISK")
-	fmt.Fprintln(w, "------\t------------\t--------\t-------\t----")
+	fmt.Fprintln(w, "\nTARGET\tKEY EXCHANGE\tCERT KEY\tEXPIRES\tRISK\tCERT-IN P256")
+	fmt.Fprintln(w, "------\t------------\t--------\t-------\t----\t------------")
 
 	for _, c := range bom.Components {
 		if c.CryptoProperties == nil || c.CryptoProperties.AssetType != "certificate" || c.CryptoProperties.CertificateProperties == nil {
@@ -45,15 +45,17 @@ func PrintSummary(bom BOM) {
 		}
 
 		risk := "UNKNOWN"
+		certInWarn := "OK"
 		for _, p := range c.Properties {
 			if p.Name == "pqc-scout:quantum-risk" {
 				risk = p.Value
-				break
+			}
+			if p.Name == "pqc-scout:cert-in-ciad-2026-0063-warning" && p.Value != "NONE" && p.Value != "" {
+				certInWarn = "WARN"
 			}
 		}
 
-		fmt.Fprintf(w, "%s\t%s\t%s\t%s\t%s\n", target, kex, keyAlgo, expires, risk)
+		fmt.Fprintf(w, "%s\t%s\t%s\t%s\t%s\t%s\n", target, kex, keyAlgo, expires, risk, certInWarn)
 	}
-	fmt.Fprintln(w)
 	w.Flush()
 }
