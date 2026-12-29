@@ -1,0 +1,4291 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-29T18:29:26Z",
+    "tools": [
+      {
+        "vendor": "pqc-scout",
+        "name": "pqc-scout",
+        "version": "0.1.0"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@rbi.org.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "rbi.org.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@rbi.org.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/rbi.org.in",
+      "name": "rbi.org.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "rbi.org.in",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidAfter": "2027-04-23T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@rbi.org.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@rbi.org.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@rbi.org.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/rbi.org.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@npci.org.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "npci.org.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA-256@npci.org.in",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/npci.org.in",
+      "name": "npci.org.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "npci.org.in",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidAfter": "2027-06-20T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA-256@npci.org.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "ECDSA-P256 found in chain: npci.org.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@npci.org.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@npci.org.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/npci.org.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@bseindia.com",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "bseindia.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA-256@bseindia.com",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/bseindia.com",
+      "name": "*.bseindia.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.bseindia.com",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidAfter": "2027-05-20T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA-256@bseindia.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "ECDSA-P256 found in chain: *.bseindia.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@bseindia.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@bseindia.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/bseindia.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@www.cdslindia.com",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "www.cdslindia.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-4096@www.cdslindia.com",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "4096"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/www.cdslindia.com",
+      "name": "www.cdslindia.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.cdslindia.com",
+          "issuerName": "GlobalSign GCC R46 EV TLS CA 2025",
+          "notValidAfter": "2027-03-14T09:51:25Z",
+          "signatureAlgorithmRef": "SHA384-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-4096@www.cdslindia.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@www.cdslindia.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@www.cdslindia.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/www.cdslindia.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@nseindia.com",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "nseindia.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA-256@nseindia.com",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/nseindia.com",
+      "name": "www.nseindia.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.nseindia.com",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidAfter": "2027-05-06T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA-256@nseindia.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "ECDSA-P256 found in chain: www.nseindia.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@nseindia.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@nseindia.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/nseindia.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@irdai.gov.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "irdai.gov.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@irdai.gov.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/irdai.gov.in",
+      "name": "*.irdai.gov.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.irdai.gov.in",
+          "issuerName": "GeoTrust G5 TLS RSA4096 SHA384 2022 CA1",
+          "notValidAfter": "2027-02-15T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@irdai.gov.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@irdai.gov.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@irdai.gov.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/irdai.gov.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@sbi.co.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "sbi.co.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@sbi.co.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/sbi.co.in",
+      "name": "*.sbi.co.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.sbi.co.in",
+          "issuerName": "Entrust DV TLS Issuing RSA CA 2",
+          "notValidAfter": "2026-12-31T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@sbi.co.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@sbi.co.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@sbi.co.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/sbi.co.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@sebi.gov.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "sebi.gov.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@sebi.gov.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/sebi.gov.in",
+      "name": "*.sebi.gov.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.sebi.gov.in",
+          "issuerName": "Sectigo Public Server Authentication CA DV R36",
+          "notValidAfter": "2027-01-15T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@sebi.gov.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@sebi.gov.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@sebi.gov.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/sebi.gov.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@sbi.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "sbi.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@sbi.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/sbi.bank.in",
+      "name": "sbi.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "sbi.bank.in",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidAfter": "2027-02-28T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@sbi.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@sbi.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@sbi.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/sbi.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@www.nsdl.com",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "www.nsdl.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@www.nsdl.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/www.nsdl.com",
+      "name": "www.nsdl.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.nsdl.com",
+          "issuerName": "SSL.com TLS Issuing RSA CA R1",
+          "notValidAfter": "2027-04-08T05:35:42Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@www.nsdl.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@www.nsdl.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@www.nsdl.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/www.nsdl.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@unionbankofindia.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "unionbankofindia.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@unionbankofindia.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/unionbankofindia.bank.in",
+      "name": "*.unionbankofindia.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.unionbankofindia.bank.in",
+          "issuerName": "GlobalSign GCC R46 OV TLS CA 2025",
+          "notValidAfter": "2027-03-26T11:16:23Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@unionbankofindia.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@unionbankofindia.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@unionbankofindia.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/unionbankofindia.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@canarabank.com",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "canarabank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@canarabank.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/canarabank.com",
+      "name": "canarabank.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "canarabank.com",
+          "issuerName": "Amazon RSA 2048 M04",
+          "notValidAfter": "2027-04-15T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@canarabank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@canarabank.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@canarabank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/canarabank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@pnb.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "pnb.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@pnb.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/pnb.bank.in",
+      "name": "pnb.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "pnb.bank.in",
+          "issuerName": "GeoTrust EV RSA CA G2",
+          "notValidAfter": "2027-02-18T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@pnb.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@pnb.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@pnb.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/pnb.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@bankofindia.co.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "bankofindia.co.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@bankofindia.co.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/bankofindia.co.in",
+      "name": "bankofindia.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "bankofindia.bank.in",
+          "issuerName": "Sectigo Public Server Authentication CA OV R36",
+          "notValidAfter": "2027-03-10T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@bankofindia.co.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@bankofindia.co.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@bankofindia.co.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/bankofindia.co.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@hdfc.bank.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "hdfc.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@hdfc.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/hdfc.bank.in",
+      "name": "www.hdfc.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.hdfc.bank.in",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidAfter": "2027-01-15T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@hdfc.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@hdfc.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@hdfc.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/hdfc.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@centralbank.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "centralbank.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@centralbank.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/centralbank.bank.in",
+      "name": "www.centralbank.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.centralbank.bank.in",
+          "issuerName": "GlobalSign GCC R46 AlphaSSL CA 2025",
+          "notValidAfter": "2027-04-25T13:03:23Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@centralbank.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@centralbank.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@centralbank.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/centralbank.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@axis.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "axis.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@axis.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/axis.bank.in",
+      "name": "axis.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "axis.bank.in",
+          "issuerName": "DigiCert G5 TLS RSA4096 SHA384 2021 CA1",
+          "notValidAfter": "2027-07-03T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@axis.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@axis.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@axis.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/axis.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@icici.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "icici.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@icici.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/icici.bank.in",
+      "name": "www.icici.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.icici.bank.in",
+          "issuerName": "Sectigo Public Server Authentication CA OV R36",
+          "notValidAfter": "2027-03-28T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@icici.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@icici.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@icici.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/icici.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@indusind.bank.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "indusind.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@indusind.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/indusind.bank.in",
+      "name": "indusind.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "indusind.bank.in",
+          "issuerName": "Sectigo Public Server Authentication CA OV R36",
+          "notValidAfter": "2027-01-25T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@indusind.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@indusind.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@indusind.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/indusind.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@ucobank.com",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "ucobank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@ucobank.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ucobank.com",
+      "name": "ucobank.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "ucobank.com",
+          "issuerName": "GoDaddy TLS Intermediate CA DV - R1v1",
+          "notValidAfter": "2027-06-11T07:05:32Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@ucobank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@ucobank.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@ucobank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/ucobank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@federal.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "federal.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@federal.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/federal.bank.in",
+      "name": "federal.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "federal.bank.in",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidAfter": "2027-04-25T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@federal.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@federal.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@federal.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/federal.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@bankofbaroda.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "bankofbaroda.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@bankofbaroda.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/bankofbaroda.in",
+      "name": "*.bankofbaroda.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.bankofbaroda.in",
+          "issuerName": "GlobalSign RSA OV SSL CA 2018",
+          "notValidAfter": "2027-01-09T07:41:25Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@bankofbaroda.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@bankofbaroda.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@bankofbaroda.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/bankofbaroda.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@iob.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "iob.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@iob.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/iob.in",
+      "name": "iob.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "iob.in",
+          "issuerName": "GoDaddy TLS Intermediate CA DV - R1v1",
+          "notValidAfter": "2027-04-18T13:04:17Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@iob.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@iob.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@iob.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/iob.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@southindianbank.com",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "southindianbank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@southindianbank.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/southindianbank.com",
+      "name": "www.southindianbank.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.southindianbank.bank.in",
+          "issuerName": "GlobalSign GCC R46 EV TLS CA 2025",
+          "notValidAfter": "2027-02-18T09:11:24Z",
+          "signatureAlgorithmRef": "SHA384-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@southindianbank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@southindianbank.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@southindianbank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/southindianbank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP256@bandhanbank.com",
+      "name": "CurveP256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "bandhanbank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@bandhanbank.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/bandhanbank.com",
+      "name": "*.bandhanbank.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.bandhanbank.com",
+          "issuerName": "Sectigo Public Server Authentication CA DV R36",
+          "notValidAfter": "2027-05-08T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@bandhanbank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@bandhanbank.com:443",
+      "name": "TLS 1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP256@bandhanbank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/bandhanbank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@idfcfirst.bank.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "idfcfirst.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA-256@idfcfirst.bank.in",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/idfcfirst.bank.in",
+      "name": "idfcfirst.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "idfcfirst.bank.in",
+          "issuerName": "Sectigo Public Server Authentication CA EV E36",
+          "notValidAfter": "2027-04-11T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA256",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA-256@idfcfirst.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "ECDSA-P256 found in chain: idfcfirst.bank.in, Sectigo Public Server Authentication CA EV E36"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@idfcfirst.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@idfcfirst.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/idfcfirst.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@csb.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "csb.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@csb.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/csb.bank.in",
+      "name": "www.csb.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.csb.bank.in",
+          "issuerName": "Thawte EV RSA CA G2",
+          "notValidAfter": "2027-04-09T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@csb.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@csb.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@csb.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/csb.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@rblbank.com",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "rblbank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA-256@rblbank.com",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/rblbank.com",
+      "name": "*.rblbank.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.rblbank.com",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidAfter": "2027-03-20T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA-256@rblbank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "ECDSA-P256 found in chain: *.rblbank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@rblbank.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@rblbank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/rblbank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@yesbank.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "yesbank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA-256@yesbank.in",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/yesbank.in",
+      "name": "yesbank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "yesbank.in",
+          "issuerName": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+          "notValidAfter": "2027-02-08T23:59:59Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA-256@yesbank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "ECDSA-P256 found in chain: yesbank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@yesbank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@yesbank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/yesbank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@kvb.bank.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "kvb.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@kvb.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/kvb.bank.in",
+      "name": "www.kvb.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.kvb.bank.in",
+          "issuerName": "GlobalSign GCC R46 EV TLS CA 2025",
+          "notValidAfter": "2027-04-16T09:36:28Z",
+          "signatureAlgorithmRef": "SHA384-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@kvb.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@kvb.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@kvb.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/kvb.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@onlinebanking.cub.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "onlinebanking.cub.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@onlinebanking.cub.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/onlinebanking.cub.bank.in",
+      "name": "onlinebanking.cub.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "onlinebanking.cub.bank.in",
+          "issuerName": "GlobalSign GCC R46 EV TLS CA 2025",
+          "notValidAfter": "2027-05-13T05:06:37Z",
+          "signatureAlgorithmRef": "SHA384-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@onlinebanking.cub.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@onlinebanking.cub.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@onlinebanking.cub.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/onlinebanking.cub.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@www.karnatakabank.bank.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "www.karnatakabank.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@www.karnatakabank.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/www.karnatakabank.bank.in",
+      "name": "www.karnatakabank.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.karnatakabank.bank.in",
+          "issuerName": "GlobalSign GCC R46 EV TLS CA 2025",
+          "notValidAfter": "2027-05-09T07:26:36Z",
+          "signatureAlgorithmRef": "SHA384-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@www.karnatakabank.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@www.karnatakabank.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@www.karnatakabank.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/www.karnatakabank.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@aubank.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "aubank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA-256@aubank.in",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/aubank.in",
+      "name": "aubank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "aubank.in",
+          "issuerName": "WE6",
+          "notValidAfter": "2027-02-27T12:01:17Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA-256@aubank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "ECDSA-P256 found in chain: aubank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@aubank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@aubank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/aubank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@dcbbank.com",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "dcbbank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@dcbbank.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/dcbbank.com",
+      "name": "www.dcb.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.dcb.bank.in",
+          "issuerName": "DigiCert EV RSA CA G2",
+          "notValidAfter": "2027-03-25T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@dcbbank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@dcbbank.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_CHACHA20_POLY1305_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@dcbbank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/dcbbank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@idbi.com",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "idbi.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@idbi.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/idbi.com",
+      "name": "idbi.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "idbi.bank.in",
+          "issuerName": "GlobalSign GCC R46 EV TLS CA 2025",
+          "notValidAfter": "2027-03-25T08:01:34Z",
+          "signatureAlgorithmRef": "SHA384-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@idbi.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@idbi.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@idbi.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/idbi.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@dhanbank.com",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "dhanbank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@dhanbank.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/dhanbank.com",
+      "name": "*.dhanbank.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.dhanbank.com",
+          "issuerName": "GlobalSign GCC R46 OV TLS CA 2025",
+          "notValidAfter": "2027-02-15T12:36:31Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@dhanbank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@dhanbank.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@dhanbank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/dhanbank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@equitasbank.com",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "equitasbank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@equitasbank.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/equitasbank.com",
+      "name": "equitasbank.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "equitasbank.com",
+          "issuerName": "GlobalSign GCC R46 EV TLS CA 2025",
+          "notValidAfter": "2027-06-14T07:11:10Z",
+          "signatureAlgorithmRef": "SHA384-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@equitasbank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@equitasbank.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@equitasbank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/equitasbank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@jkbank.com",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "jkbank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@jkbank.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/jkbank.com",
+      "name": "www.jkbank.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "www.jkbank.com",
+          "issuerName": "GlobalSign GCC R46 OV TLS CA 2025",
+          "notValidAfter": "2027-05-08T05:26:34Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@jkbank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@jkbank.com:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@jkbank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/jkbank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP256@ujjivansfb.in",
+      "name": "CurveP256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "ujjivansfb.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@ujjivansfb.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ujjivansfb.in",
+      "name": "*.ujjivansfb.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.ujjivansfb.bank.in",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidAfter": "2027-04-03T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@ujjivansfb.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@ujjivansfb.in:443",
+      "name": "TLS 1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP256@ujjivansfb.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/ujjivansfb.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@nabard.org",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "nabard.org:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@nabard.org",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/nabard.org",
+      "name": "*.nabard.org",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.nabard.org",
+          "issuerName": "GeoTrust G5 TLS RSA4096 SHA384 2022 CA1",
+          "notValidAfter": "2027-06-24T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@nabard.org"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@nabard.org:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@nabard.org"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/nabard.org"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@www.jiopayments.bank.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "www.jiopayments.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@www.jiopayments.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/www.jiopayments.bank.in",
+      "name": "jiopayments.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "jiopayments.bank.in",
+          "issuerName": "GoDaddy TLS Intermediate CA DV - R1v1",
+          "notValidAfter": "2027-05-02T11:01:09Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@www.jiopayments.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@www.jiopayments.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@www.jiopayments.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/www.jiopayments.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@airtel.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "airtel.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@airtel.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/airtel.in",
+      "name": "airtel.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "airtel.in",
+          "issuerName": "DigiCert G5 TLS RSA4096 SHA384 2021 CA1",
+          "notValidAfter": "2027-06-02T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@airtel.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@airtel.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@airtel.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/airtel.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@ippbonline.bank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "ippbonline.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-4096@ippbonline.bank.in",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "4096"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ippbonline.bank.in",
+      "name": "*.ippbonline.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.ippbonline.bank.in",
+          "issuerName": "SSL.com TLS Issuing RSA CA R1",
+          "notValidAfter": "2027-04-10T15:18:44Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-4096@ippbonline.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@ippbonline.bank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@ippbonline.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/ippbonline.bank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@eximbankindia.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "eximbankindia.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@eximbankindia.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/eximbankindia.in",
+      "name": "*.eximbankindia.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.eximbankindia.in",
+          "issuerName": "GeoTrust G5 TLS RSA4096 SHA384 2022 CA1",
+          "notValidAfter": "2027-03-05T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@eximbankindia.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@eximbankindia.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@eximbankindia.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/eximbankindia.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP256@finobank.com",
+      "name": "CurveP256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "finobank.com:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@finobank.com",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/finobank.com",
+      "name": "finobank.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "finobank.com",
+          "issuerName": "GeoTrust TLS RSA CA G1",
+          "notValidAfter": "2027-03-25T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@finobank.com"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@finobank.com:443",
+      "name": "TLS 1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP256@finobank.com"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/finobank.com"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@tmb.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "tmb.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@tmb.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/tmb.in",
+      "name": "tmb.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "tmb.in",
+          "issuerName": "GoDaddy TLS Intermediate CA DV - R1v1",
+          "notValidAfter": "2027-06-09T11:27:57Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@tmb.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@tmb.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@tmb.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/tmb.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@sidbi.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "sidbi.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@sidbi.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/sidbi.in",
+      "name": "*.sidbi.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "*.sidbi.in",
+          "issuerName": "GlobalSign GCC R46 AlphaSSL CA 2025",
+          "notValidAfter": "2027-05-10T06:50:27Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@sidbi.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@sidbi.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@sidbi.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/sidbi.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP384@indianbank.in",
+      "name": "CurveP384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "indianbank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@indianbank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/indianbank.in",
+      "name": "indianbank.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "indianbank.bank.in",
+          "issuerName": "GeoTrust EV RSA CA G2",
+          "notValidAfter": "2027-04-03T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@indianbank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@indianbank.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP384@indianbank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/indianbank.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/X25519MLKEM768@nhb.org.in",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "nhb.org.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA-256@nhb.org.in",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "256"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/nhb.org.in",
+      "name": "nhb.org.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "nhb.org.in",
+          "issuerName": "YE1",
+          "notValidAfter": "2027-02-06T12:19:47Z",
+          "signatureAlgorithmRef": "ECDSA-SHA384",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA-256@nhb.org.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "ECDSA-P256 found in chain: nhb.org.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@nhb.org.in:443",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/X25519MLKEM768@nhb.org.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/nhb.org.in"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/CurveP256@kotak.bank.in",
+      "name": "CurveP256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:target",
+          "value": "kotak.bank.in:443"
+        },
+        {
+          "name": "pqc-scout:quantum-safe-kex",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048@kotak.bank.in",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "2048"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/kotak.bank.in",
+      "name": "kotak.bank.in",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "kotak.bank.in",
+          "issuerName": "Sectigo Public Server Authentication CA OV R36",
+          "notValidAfter": "2027-04-29T23:59:59Z",
+          "signatureAlgorithmRef": "SHA256-RSA",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048@kotak.bank.in"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:quantum-risk",
+          "value": "HIGH"
+        },
+        {
+          "name": "pqc-scout:cert-in-ciad-2026-0063-warning",
+          "value": "NONE"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls@kotak.bank.in:443",
+      "name": "TLS 1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.2",
+          "cipherSuites": [
+            {
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc-scout:kex-ref",
+          "value": "crypto/algorithm/CurveP256@kotak.bank.in"
+        },
+        {
+          "name": "pqc-scout:cert-ref",
+          "value": "crypto/certificate/kotak.bank.in"
+        }
+      ]
+    }
+  ]
+}

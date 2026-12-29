@@ -23,6 +23,8 @@ func main() {
 	failOnHigh := flag.Bool("fail-on-high", false, "Exit with code 1 if any target has HIGH quantum risk")
 	reportOut := flag.String("report", "", "Optional path to export Markdown executive report (e.g., report.md)")
 	proto := flag.String("proto", "https", "Protocol to scan: https (443), ssh (22), ldaps (636), smtp (587/25)")
+	diffMiddlebox := flag.Bool("diff-middlebox", false, "Run classical vs hybrid X25519MLKEM768 two-probe middlebox diff")
+	emitProxy := flag.String("emit-proxy", "", "Export pqc-proxy YAML config for HIGH-risk endpoints (e.g., fix.yaml)")
 
 	flag.Parse()
 
@@ -74,7 +76,14 @@ func main() {
 			fmt.Fprintf(os.Stderr, "Invalid port %q: %v\n", *port, err)
 			os.Exit(1)
 		}
-
+		if *diffMiddlebox {
+			res := scanner.DiffMiddlebox(*target, *port, *insecure, 10*time.Second)
+			scanner.PrintMiddleboxResult(res)
+			if *failOnHigh && (res.Status == "MIDDLEBOX-DROP" || res.Status == "DOWNGRADED") {
+				os.Exit(1)
+			}
+			return
+		}
 		switch strings.ToLower(*proto) {
 		case "ssh":
 			res, err := scanner.ScanSSH(*target, portNum, 10*time.Second)
@@ -82,8 +91,13 @@ func main() {
 				fmt.Fprintf(os.Stderr, "%v\n", err)
 				os.Exit(1)
 			}
-			fmt.Printf("SSH Scan complete -> %s\n  Banner:   %s\n  Selected: %s (PQ-safe: %t)\n  Risk:     %s\n",
-				res.Target, res.Banner, res.Selected, res.HasPQC, res.Risk)
+			bom = SSHToBOM(res)
+			if err := cbom.Write(*out, bom); err != nil {
+				fmt.Fprintf(os.Stderr, "Failed to write %s: %v\n", *out, err)
+				os.Exit(1)
+			}
+			fmt.Printf("SSH Scan complete -> %s (%s | Banner: %s | Selected: %s | PQ-safe: %t | Risk: %s)\n",
+				*out, res.Target, res.Banner, res.Selected, res.HasPQC, res.Risk)
 			if *failOnHigh && res.Risk == "HIGH" {
 				fmt.Fprintf(os.Stderr, "[FAIL] Policy gate triggered: HIGH quantum-risk SSH KEX (%s).\n", res.Selected)
 				os.Exit(1)
@@ -138,6 +152,14 @@ func main() {
 		fmt.Printf("Executive report exported -> %s\n", *reportOut)
 	}
 
+	if *emitProxy != "" {
+		if err := cbom.WriteProxyConfig(*emitProxy, bom); err != nil {
+			fmt.Fprintf(os.Stderr, "Failed to write proxy config %s: %v\n", *emitProxy, err)
+			os.Exit(1)
+		}
+		fmt.Printf("pqc-proxy remediation config exported -> %s\n", *emitProxy)
+	}
+
 	if *failOnHigh {
 		highCount := countHighRisk(bom)
 		if highCount > 0 {
@@ -158,4 +180,29 @@ func countHighRisk(bom cbom.BOM) int {
 		}
 	}
 	return count
+}
+
+func SSHToBOM(res *scanner.SSHResult) cbom.BOM {
+	return cbom.BOM{
+		BOMFormat:   "CycloneDX",
+		SpecVersion: "1.6",
+		Components: []cbom.Component{
+			{
+				Type:   "cryptographic-asset",
+				BOMRef: fmt.Sprintf("crypto/algorithm/%s@%s", res.Selected, res.Target),
+				Name:   res.Selected,
+				CryptoProperties: &cbom.CryptoProperties{
+					AssetType: "algorithm",
+					AlgorithmProperties: &cbom.AlgorithmProperties{
+						Primitive: "kem",
+					},
+				},
+				Properties: []cbom.Property{
+					{Name: "pqc-scout:protocol", Value: "ssh"},
+					{Name: "pqc-scout:ssh-banner", Value: res.Banner},
+					{Name: "pqc-scout:quantum-risk", Value: res.Risk},
+				},
+			},
+		},
+	}
 }
