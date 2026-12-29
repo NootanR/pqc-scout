@@ -1,0 +1,62 @@
+# --- Regulators & Market Infrastructure ---
+rbi.org.in
+sebi.gov.in
+irdai.gov.in
+npci.org.in
+nseindia.com
+bseindia.com
+www.cdslindia.com
+www.nsdl.co.in
+
+# --- Major Public Sector Banks (PSBs) ---
+sbi.bank.in
+sbi.co.in
+pnb.bank.in
+bankofbaroda.in
+canarabank.com
+unionbankofindia.bank.in
+bankofindia.co.in
+indianbank.in
+centralbank.bank.in
+bankofmaharashtra.bank.in
+iob.in
+ucobank.com
+www.punjabandsindbank.co.in
+
+# --- Major Private Sector Banks ---
+hdfc.bank.in
+icici.bank.in
+axis.bank.in
+kotak.bank.in
+indusind.bank.in
+idfcfirst.bank.in
+federal.bank.in
+yesbank.in
+rblbank.com
+bandhanbank.com
+idbi.com
+southindianbank.com
+kvb.bank.in
+www.karnatakabank.bank.in
+csb.bank.in
+www.cityunionbank.com
+dcbbank.com
+dhanbank.com
+jkbank.com
+tmb.in
+
+# --- Small Finance & Payments Banks ---
+aubank.in
+equitasbank.com
+ujjivansfb.in
+janabank.com
+airtel.in
+ippbonline.com
+finobank.com
+jiopaymentsbank.com
+
+# --- Key Development / All-India Financial Institutions ---
+nabard.org
+eximbankindia.in
+nhb.org.in
+sidbi.in

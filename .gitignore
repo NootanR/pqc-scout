@@ -1,0 +1,6 @@
+dist/
+*.exe
+*.pem
+cert/
+*-cbom.json
+cbom-report.json
