@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pqc-scout - PQC Readiness & CBOM Suite</title>
+  <style>
+    :root { --bg: #0b1220; --card: #131c31; --text: #e2e8f0; --muted: #94a3b8; --ok: #10b981; --warn: #f59e0b; --high: #ef4444; --border: #1e293b; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    input, select, label.btn, button.btn-export { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; }
+    label.btn { cursor: pointer; background: #2563eb; border-color: #2563eb; font-weight: 600; }
+    label.btn input { display: none; }
+    button.btn-export { cursor: pointer; background: var(--ok); border-color: var(--ok); color: #0b1220; font-weight: 700; display: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+    .kpi .label { color: var(--muted); font-size: 0.8rem; margin-bottom: 6px; }
+    .kpi .val { font-size: 1.8rem; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    th { background: #0f172a; color: var(--muted); font-weight: 600; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
+    .b-ok { background: rgba(16,185,129,.15); color: var(--ok); }
+    .b-med { background: rgba(245,158,11,.15); color: var(--warn); }
+    .b-high { background: rgba(239,68,68,.15); color: var(--high); }
+    .empty { text-align: center; color: var(--muted); padding: 40px; }
+    .cap-text { font-size: 0.88rem; color: var(--text); line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>pqc-scout - PQC Readiness & CBOM Suite</h1>
+        <div class="sub">Zero-dependency CycloneDX 1.6 CBOM &bull; HTTPS, SSH, LDAPS, SMTP/STARTTLS &bull; Middlebox Diff &bull; CERT-In CIAD-2026-0063 &amp; RBI Q-SAFE (SETU)</div>
+      </div>
+      <div class="actions">
+        <button id="exportProxyBtn" class="btn-export">Export fix.yaml</button>
+        <label class="btn">Load CBOM JSON<input type="file" id="fileInput" accept=".json" /></label>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="kpi"><div class="label">Reachable Endpoints</div><div class="val" id="kTotal">0</div></div>
+      <div class="kpi"><div class="label">Hybrid PQ-TLS (ML-KEM)</div><div class="val" style="color:var(--ok)" id="kPq">0</div></div>
+      <div class="kpi"><div class="label">Classical-Only (HIGH)</div><div class="val" style="color:var(--high)" id="kHigh">0</div></div>
+      <div class="kpi"><div class="label">CERT-In P-256 Warnings</div><div class="val" style="color:var(--warn)" id="kWarn">0</div></div>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="search" placeholder="Search domain or algorithm..." style="flex:1; min-width:220px;" />
+      <select id="riskFilter">
+        <option value="ALL">All Risk Levels</option>
+        <option value="HIGH">HIGH (Classical KEX)</option>
+        <option value="MEDIUM">MEDIUM (Hybrid PQ-TLS)</option>
+        <option value="LOW">LOW</option>
+      </select>
+      <select id="p256Filter">
+        <option value="ALL">All CERT-In P-256</option>
+        <option value="WARN">WARN Only</option>
+        <option value="OK">OK Only</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Target</th>
+          <th>Key Exchange</th>
+          <th>Cert Key</th>
+          <th>Expires</th>
+          <th>Quantum Risk</th>
+          <th>CERT-In P-256</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr><td colspan="6" class="empty">Click <strong>Load CBOM JSON</strong> and select <code>india-bfsi-v4.json</code> or any <code>pqc-scout</code> output file.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid" style="margin-top:20px;">
+      <div class="kpi">
+        <div class="label">Multi-Protocol Scanners</div>
+        <div class="cap-text">HTTPS (443), SSH (22), LDAPS (636), SMTP/STARTTLS (587/25)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Middlebox Diff</div>
+        <div class="cap-text"><code>--diff-middlebox</code> flags silent WAF drops &amp; PQ downgrades</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Closed-Loop Remediation</div>
+        <div class="cap-text"><code>--emit-proxy fix.yaml</code> wraps HIGH-risk hosts in <code>pqc-proxy</code></div>
+      </div>
+      <div class="kpi">
+        <div class="label">Benchmark Snapshot</div>
+        <div class="cap-text">50 reachable Indian BFSI targets: 24 PQ-TLS, 26 classical, 8 P-256 WARN</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let data = [];
+
+    const parseCBOM = (bom) => {
+      const kexMap = {};
+      (bom.components || []).forEach(c => {
+        if (c.cryptoProperties?.assetType === "algorithm" && c.cryptoProperties?.algorithmProperties?.primitive === "kem") {
+          const ref = (c["bom-ref"] || "").replace(/^crypto\/algorithm\//, "");
+          const idx = ref.lastIndexOf("@");
+          if (idx !== -1) kexMap[ref.slice(idx + 1)] = c.name || "UNKNOWN";
+        }
+      });
+      return (bom.components || [])
+        .filter(c => c.cryptoProperties?.assetType === "certificate")
+        .map(c => {
+          const target = (c["bom-ref"] || "").replace(/^crypto\/certificate\//, "");
+          const spki = c.cryptoProperties?.certificateProperties?.subjectPublicKey || "";
+          let certKey = spki ? spki.replace(/^crypto\/algorithm\//, "").split("@")[0] : "";
+          if (!certKey) {
+            const sig = (bom.components || []).find(a =>
+              a.cryptoProperties?.assetType === "algorithm" &&
+              a.cryptoProperties?.algorithmProperties?.primitive === "signature" &&
+              (a["bom-ref"] || "").includes(target)
+            );
+            certKey = sig ? sig.name : "UNKNOWN";
+          }
+          const expires = (c.cryptoProperties?.certificateProperties?.notValidAfter || "").slice(0, 10);
+          const props = c.properties || [];
+          const risk = (props.find(p => p.name === "pqc-scout:quantum-risk") || {}).value || "UNKNOWN";
+          const warnVal = (props.find(p => p.name === "pqc-scout:cert-in-ciad-2026-0063-warning") || {}).value || "NONE";
+          return {
+            target,
+            kex: kexMap[target] || "UNKNOWN",
+            certKey,
+            expires,
+            risk,
+            certIn: (warnVal !== "NONE" && warnVal !== "") ? "WARN" : "OK"
+          };
+        });
+    };
+
+    const render = () => {
+      const q = document.getElementById("search").value.toLowerCase();
+      const rf = document.getElementById("riskFilter").value;
+      const pf = document.getElementById("p256Filter").value;
+
+      const filtered = data.filter(r =>
+        (rf === "ALL" || r.risk === rf) &&
+        (pf === "ALL" || r.certIn === pf) &&
+        (!q || r.target.toLowerCase().includes(q) || r.kex.toLowerCase().includes(q) || r.certKey.toLowerCase().includes(q))
+      );
+
+      document.getElementById("kTotal").textContent = data.length;
+      document.getElementById("kPq").textContent = data.filter(r => r.kex.includes("MLKEM")).length;
+      document.getElementById("kHigh").textContent = data.filter(r => r.risk === "HIGH").length;
+      document.getElementById("kWarn").textContent = data.filter(r => r.certIn === "WARN").length;
+
+      const hasHigh = data.some(r => r.risk === "HIGH");
+      document.getElementById("exportProxyBtn").style.display = hasHigh ? "inline-block" : "none";
+
+      const tbody = document.getElementById("rows");
+      tbody.innerHTML = filtered.length ? filtered.map(r => `
+        <tr>
+          <td><code>${r.target}</code></td>
+          <td><code>${r.kex}</code></td>
+          <td><code>${r.certKey}</code></td>
+          <td>${r.expires}</td>
+          <td><span class="badge ${r.risk === "HIGH" ? "b-high" : r.risk === "MEDIUM" ? "b-med" : "b-ok"}">${r.risk}</span></td>
+          <td><span class="badge ${r.certIn === "WARN" ? "b-med" : "b-ok"}">${r.certIn}</span></td>
+        </tr>`).join("") : `<tr><td colspan="6" class="empty">No matching endpoints.</td></tr>`;
+    };
+
+    document.getElementById("exportProxyBtn").addEventListener("click", () => {
+      const highTargets = data.filter(r => r.risk === "HIGH");
+      if (!highTargets.length) return;
+      let port = 8443;
+      let yaml = `# Auto-generated by pqc-scout web dashboard\nlisten_base_port: 8443\ntls:\n  min_version: "1.3"\n  curve_preferences:\n    - X25519MLKEM768\nupstreams:\n`;
+      highTargets.forEach(r => {
+        yaml += `  - name: ${r.target}\n    listen: ":${port++}"\n    target: "https://${r.target}"\n    pqc_kex: "X25519MLKEM768"\n`;
+      });
+      const blob = new Blob([yaml], { type: "text/yaml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "fix.yaml";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("fileInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        data = parseCBOM(JSON.parse(ev.target.result));
+        render();
+      };
+      reader.readAsText(file);
+    });
+
+    ["search", "riskFilter", "p256Filter"].forEach(id => document.getElementById(id).addEventListener("input", render));
+  </script>
+</body>
+</html>
