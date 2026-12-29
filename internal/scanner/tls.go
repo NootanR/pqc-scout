@@ -3,10 +3,13 @@ package scanner
 import (
 	"crypto/ecdsa"
 	"crypto/ed25519"
+	"crypto/elliptic"
 	"crypto/rsa"
 	"crypto/tls"
+	"crypto/x509"
 	"fmt"
 	"net"
+	"strings"
 	"time"
 
 	"pqc-scout/internal/cbom"
@@ -26,7 +29,6 @@ func ScanTLS(target, port string, insecure bool) (cbom.BOM, Summary, error) {
 		ServerName:         target,
 		InsecureSkipVerify: insecure,
 	})
-
 	if err != nil {
 		return cbom.BOM{}, Summary{}, fmt.Errorf("TLS dial failed for %s: %w", addr, err)
 	}
@@ -36,6 +38,7 @@ func ScanTLS(target, port string, insecure bool) (cbom.BOM, Summary, error) {
 	if len(state.PeerCertificates) == 0 {
 		return cbom.BOM{}, Summary{}, fmt.Errorf("no peer certificates presented")
 	}
+	hasP256, p256Certs := HasECDSAP256InChain(state.PeerCertificates)
 	leaf := state.PeerCertificates[0]
 
 	var keySize int
@@ -68,6 +71,37 @@ func ScanTLS(target, port string, insecure bool) (cbom.BOM, Summary, error) {
 	certKeyRef := fmt.Sprintf("crypto/algorithm/%s-%d@%s", leaf.PublicKeyAlgorithm.String(), keySize, target)
 	certRef := fmt.Sprintf("crypto/certificate/%s", target)
 	protoRef := fmt.Sprintf("crypto/protocol/tls@%s", addr)
+
+	certComp := cbom.Component{
+		Type:   "cryptographic-asset",
+		BOMRef: certRef,
+		Name:   leaf.Subject.CommonName,
+		CryptoProperties: &cbom.CryptoProperties{
+			AssetType: "certificate",
+			CertificateProperties: &cbom.CertificateProperties{
+				SubjectName:        leaf.Subject.CommonName,
+				IssuerName:         leaf.Issuer.CommonName,
+				NotValidAfter:      leaf.NotAfter.UTC().Format(time.RFC3339),
+				SignatureAlgorithm: leaf.SignatureAlgorithm.String(),
+				SubjectPublicKey:   certKeyRef,
+			},
+		},
+		Properties: []cbom.Property{
+			{Name: "pqc-scout:quantum-risk", Value: riskLabel},
+		},
+	}
+
+	if hasP256 {
+		certComp.Properties = append(certComp.Properties, cbom.Property{
+			Name:  "pqc-scout:cert-in-ciad-2026-0063-warning",
+			Value: fmt.Sprintf("ECDSA-P256 found in chain: %s", strings.Join(p256Certs, ", ")),
+		})
+	} else {
+		certComp.Properties = append(certComp.Properties, cbom.Property{
+			Name:  "pqc-scout:cert-in-ciad-2026-0063-warning",
+			Value: "NONE",
+		})
+	}
 
 	bom := cbom.BOM{
 		BOMFormat:   "CycloneDX",
@@ -109,24 +143,7 @@ func ScanTLS(target, port string, insecure bool) (cbom.BOM, Summary, error) {
 					},
 				},
 			},
-			{
-				Type:   "cryptographic-asset",
-				BOMRef: certRef,
-				Name:   leaf.Subject.CommonName,
-				CryptoProperties: &cbom.CryptoProperties{
-					AssetType: "certificate",
-					CertificateProperties: &cbom.CertificateProperties{
-						SubjectName:        leaf.Subject.CommonName,
-						IssuerName:         leaf.Issuer.CommonName,
-						NotValidAfter:      leaf.NotAfter.UTC().Format(time.RFC3339),
-						SignatureAlgorithm: leaf.SignatureAlgorithm.String(),
-						SubjectPublicKey:   certKeyRef,
-					},
-				},
-				Properties: []cbom.Property{
-					{Name: "pqc-scout:quantum-risk", Value: riskLabel},
-				},
-			},
+			certComp,
 			{
 				Type:   "cryptographic-asset",
 				BOMRef: protoRef,
@@ -154,6 +171,22 @@ func ScanTLS(target, port string, insecure bool) (cbom.BOM, Summary, error) {
 		IsQuantumSafeKEX: pqSafe,
 		AssetCount:       len(bom.Components),
 	}, nil
+}
+
+// HasECDSAP256InChain returns true and the matching subject CNs if any cert
+// in the presented chain uses an ECDSA P-256 public key.
+func HasECDSAP256InChain(certs []*x509.Certificate) (bool, []string) {
+	var hits []string
+	for _, cert := range certs {
+		if pub, ok := cert.PublicKey.(*ecdsa.PublicKey); ok && pub.Curve == elliptic.P256() {
+			name := cert.Subject.CommonName
+			if name == "" {
+				name = cert.Issuer.CommonName
+			}
+			hits = append(hits, name)
+		}
+	}
+	return len(hits) > 0, hits
 }
 
 func isPQCGroup(curve tls.CurveID) bool {
