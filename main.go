@@ -4,6 +4,9 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
+	"time"
 
 	"pqc-scout/internal/cbom"
 	"pqc-scout/internal/scanner"
@@ -19,8 +22,28 @@ func main() {
 	insecure := flag.Bool("insecure", false, "Skip TLS certificate verification (for self-signed/local targets)")
 	failOnHigh := flag.Bool("fail-on-high", false, "Exit with code 1 if any target has HIGH quantum risk")
 	reportOut := flag.String("report", "", "Optional path to export Markdown executive report (e.g., report.md)")
+	proto := flag.String("proto", "https", "Protocol to scan: https (443), ssh (22), ldaps (636), smtp (587/25)")
 
 	flag.Parse()
+
+	portSet := false
+	flag.Visit(func(f *flag.Flag) {
+		if f.Name == "port" {
+			portSet = true
+		}
+	})
+	if !portSet {
+		switch strings.ToLower(*proto) {
+		case "ssh":
+			*port = "22"
+		case "ldaps":
+			*port = "636"
+		case "smtp":
+			*port = "587"
+		default:
+			*port = "443"
+		}
+	}
 
 	var bom cbom.BOM
 
@@ -45,21 +68,56 @@ func main() {
 		if *target == "" {
 			*target = "google.com"
 		}
-		var (
-			summary scanner.Summary
-			err     error
-		)
-		bom, summary, err = scanner.ScanTLS(*target, *port, *insecure)
+
+		portNum, err := strconv.Atoi(*port)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "%v\n", err)
+			fmt.Fprintf(os.Stderr, "Invalid port %q: %v\n", *port, err)
 			os.Exit(1)
 		}
-		if err := cbom.Write(*out, bom); err != nil {
-			fmt.Fprintf(os.Stderr, "Failed to write %s: %v\n", *out, err)
+
+		switch strings.ToLower(*proto) {
+		case "ssh":
+			res, err := scanner.ScanSSH(*target, portNum, 10*time.Second)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "%v\n", err)
+				os.Exit(1)
+			}
+			fmt.Printf("SSH Scan complete -> %s\n  Banner:   %s\n  Selected: %s (PQ-safe: %t)\n  Risk:     %s\n",
+				res.Target, res.Banner, res.Selected, res.HasPQC, res.Risk)
+			if *failOnHigh && res.Risk == "HIGH" {
+				fmt.Fprintf(os.Stderr, "[FAIL] Policy gate triggered: HIGH quantum-risk SSH KEX (%s).\n", res.Selected)
+				os.Exit(1)
+			}
+			return
+
+		case "smtp":
+			state, err := scanner.UpgradeSMTPStartTLS(*target, portNum, *insecure, 10*time.Second)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "%v\n", err)
+				os.Exit(1)
+			}
+			fmt.Printf("SMTP STARTTLS complete -> %s:%d (TLS %x | CurveID: %s | Certs: %d)\n",
+				*target, portNum, state.Version, state.CurveID, len(state.PeerCertificates))
+			return
+
+		case "ldaps", "https":
+			var summary scanner.Summary
+			bom, summary, err = scanner.ScanTLS(*target, *port, *insecure)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "%v\n", err)
+				os.Exit(1)
+			}
+			if err := cbom.Write(*out, bom); err != nil {
+				fmt.Fprintf(os.Stderr, "Failed to write %s: %v\n", *out, err)
+				os.Exit(1)
+			}
+			fmt.Printf("Scan complete -> %s (%d CBOM assets | KEX: %s | PQ-safe: %t)\n",
+				*out, summary.AssetCount, summary.KeyExchange, summary.IsQuantumSafeKEX)
+
+		default:
+			fmt.Fprintf(os.Stderr, "Unsupported protocol %q (use: https, ssh, ldaps, smtp)\n", *proto)
 			os.Exit(1)
 		}
-		fmt.Printf("Scan complete -> %s (%d CBOM assets | KEX: %s | PQ-safe: %t)\n",
-			*out, summary.AssetCount, summary.KeyExchange, summary.IsQuantumSafeKEX)
 	}
 
 	cbom.PrintSummary(bom)
