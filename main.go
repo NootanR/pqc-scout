@@ -16,10 +16,10 @@ func main() {
 	out := flag.String("out", "cbom-report.json", "Output JSON file path")
 	workers := flag.Int("workers", 5, "Concurrent scan workers (with --file)")
 	csvOut := flag.String("csv", "", "Optional path to export summary table as CSV (e.g., report.csv)")
-
 	insecure := flag.Bool("insecure", false, "Skip TLS certificate verification (for self-signed/local targets)")
-
 	failOnHigh := flag.Bool("fail-on-high", false, "Exit with code 1 if any target has HIGH quantum risk")
+	reportOut := flag.String("report", "", "Optional path to export Markdown executive report (e.g., report.md)")
+
 	flag.Parse()
 
 	var bom cbom.BOM
@@ -70,6 +70,14 @@ func main() {
 			os.Exit(1)
 		}
 		fmt.Printf("CSV summary exported -> %s\n", *csvOut)
+	}
+
+	if *reportOut != "" {
+		if err := cbom.WriteMarkdownReport(*reportOut, bom); err != nil {
+			fmt.Fprintf(os.Stderr, "Failed to write report %s: %v\n", *reportOut, err)
+			os.Exit(1)
+		}
+		fmt.Printf("Executive report exported -> %s\n", *reportOut)
 	}
 
 	if *failOnHigh {
