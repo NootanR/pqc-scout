@@ -139,6 +139,21 @@
 
   <script>
     let data = [];
+    // Auto-load bundled Indian BFSI benchmark on page load
+    window.addEventListener("DOMContentLoaded", () => {
+      fetch("./india-bfsi-v4.json")
+        .then(res => {
+          if (!res.ok) throw new Error("Benchmark JSON not found");
+          return res.json();
+        })
+        .then(bom => {
+          data = parseCBOM(bom);
+          render();
+        })
+        .catch(() => {
+          // Silently fall back to manual "Load CBOM JSON" button (e.g. when opened via file://)
+        });
+    });
 
     const formatLatency = (msVal) => {
       if (msVal === undefined || msVal === null || msVal === "") return `<span class="muted">&mdash;</span>`;
